@@ -15,8 +15,17 @@ DATA_DIR = Path("/content/data")
 
 # Load raw datasets
 orders = pd.read_csv(DATA_DIR / "orders.csv")
-customers = pd.read_csv(DATA_DIR / "customers.csv")
-products = pd.read_csv(DATA_DIR / "products.csv")
+from io import StringIO
+
+with open(DATA_DIR / "products.csv", "r") as f:
+    products = pd.read_csv(StringIO("".join(
+        line.strip()[1:-1] + "\n" for line in f
+    )))
+
+with open(DATA_DIR / "customers.csv", "r") as f:
+    customers = pd.read_csv(StringIO("".join(
+        line.strip()[1:-1] + "\n" for line in f
+    )))
 
 # Inspect dataset shapes before cleaning
 print("Orders Shape:", orders.shape)

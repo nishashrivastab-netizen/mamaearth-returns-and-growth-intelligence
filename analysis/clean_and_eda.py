@@ -11,7 +11,8 @@ import pandas as pd
 from pathlib import Path
 
 # Define data directory
-DATA_DIR = Path("/content/data")
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+DATA_DIR = PROJECT_ROOT / "data"
 
 # Load raw datasets
 orders = pd.read_csv(DATA_DIR / "orders.csv")
@@ -138,44 +139,6 @@ print(
     f"and rating is not used in the order_value calculation."
 )
 
-products = pd.read_csv(
-    "data/products.csv",
-    sep=",",
-    quotechar='"',
-    engine="python",
-    escapechar="\\"
-)
-
-import csv
-from io import StringIO
-
-with open("data/products.csv", "r") as f:
-    products = pd.read_csv(StringIO("".join(
-        line.strip()[1:-1] + "\n" for line in f
-    )))
-
-with open("data/customers.csv", "r") as f:
-    customers = pd.read_csv(StringIO("".join(
-        line.strip()[1:-1] + "\n" for line in f
-    )))
-
-import csv
-from io import StringIO
-
-with open("data/products.csv", "r") as f:
-    products = pd.read_csv(StringIO("".join(
-        line.strip()[1:-1] + "\n" for line in f
-    )))
-
-with open("data/customers.csv", "r") as f:
-    customers = pd.read_csv(StringIO("".join(
-        line.strip()[1:-1] + "\n" for line in f
-    )))
-
-print(products.shape)
-print(customers.shape)
-print(products.columns.tolist())
-print(customers.columns.tolist())
 
 # Calculate Q1, Q3, and IQR
 Q1 = merged['quantity'].quantile(0.25)
